@@ -193,25 +193,45 @@ function tone(freq, at, length, volume, type) {
 }
 const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 // each bar: bass, two chord notes, then three melody beats (MIDI numbers)
-const bars = [
-  [48,64,67, 76,74,72], [45,60,64, 72,71,69], [41,60,65, 69,72,77], [43,59,62, 76,74,71],
-  [40,59,64, 71,72,76], [45,60,64, 81,79,76], [38,60,65, 77,76,74], [43,59,65, 74,71,72]
+// original tunes. each bar: bass, two chord notes, then the melody (MIDI numbers)
+const songs = [
+  { name: 'Always and Forever', beat: .65, bars: [
+    [48,64,67, 76,74,72], [45,60,64, 72,71,69], [41,60,65, 69,72,77], [43,59,62, 76,74,71],
+    [40,59,64, 71,72,76], [45,60,64, 81,79,76], [38,60,65, 77,76,74], [43,59,65, 74,71,72]] },
+  { name: "I'm Sorry, Mahal", beat: .85, bars: [
+    [45,60,64, 76,72,69], [41,57,60, 72,69,65], [48,64,67, 67,72,76], [43,59,62, 74,71,67],
+    [45,60,64, 69,72,76], [38,57,62, 77,74,69], [43,59,65, 71,74,79], [48,64,67, 76,74,72]] },
+  { name: 'Dancing into 2027', beat: .38, bars: [
+    [43,59,62, 79,83,86], [40,55,59, 88,86,83], [48,55,64, 84,83,81], [38,57,62, 81,78,74],
+    [43,59,62, 79,81,83], [48,64,67, 88,84,81], [38,60,66, 86,81,78], [43,59,62, 79,83,79]] }
 ];
-$('music').onclick = () => {
-  if (playing) { clearInterval(playing); playing = null; audio.close(); audio = null; $('music').textContent = '🎵 Play music'; return; }
+let current = 0;
+function stopSong() {
+  if (!playing) return;
+  clearInterval(playing); playing = null; audio.close(); audio = null;
+  $('music').textContent = '🎵 Play music'; $('now').textContent = 'Pick a song.';
+}
+function playSong(i) {
+  stopSong(); current = i;
   try { audio = new AudioContext(); } catch (e) { return; }
   audio.resume();
+  const { name, beat, bars } = songs[i];
   let k = 0;
-  const beat = .65;
   const bar = () => {
     const [bass, c1, c2, ...melody] = bars[k++ % bars.length], t = audio.currentTime + .05;
     tone(hz(bass), t, beat * 3, .09, 'sine');
-    [1, 2].forEach(i => { tone(hz(c1), t + i * beat, beat * 1.2, .025, 'triangle'); tone(hz(c2), t + i * beat, beat * 1.2, .025, 'triangle'); });
-    melody.forEach((m, i) => tone(hz(m), t + i * beat, beat * 1.6, .07, 'sine'));
+    [1, 2].forEach(n => { tone(hz(c1), t + n * beat, beat * 1.2, .025, 'triangle'); tone(hz(c2), t + n * beat, beat * 1.2, .025, 'triangle'); });
+    melody.forEach((m, n) => tone(hz(m), t + n * beat, beat * 1.6, .07, 'sine'));
   };
   bar(); playing = setInterval(bar, beat * 3000);
-  $('music').textContent = '🔇 Stop music';
-};
+  $('music').textContent = '🔇 Stop music'; $('now').textContent = `Now playing: ${name} ♫`;
+}
+$('music').onclick = () => playing ? stopSong() : playSong(current);
+songs.forEach((song, i) => {
+  const b = document.createElement('button');
+  b.textContent = '▶ ' + song.name; b.onclick = () => playSong(i);
+  $('songs').append(b);
+});
 
 /* scratch card */
 const sc = $('scratch'), sx = sc.getContext('2d');
