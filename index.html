@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027, Farrah</title>
+<meta name="claude:search" content="A romantic New Year 2027 greeting page with fireworks, a cartoon couple, a countdown, a love letter, a photo gallery and three small games. Visitors can add photos, play and set off fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate">
+  <h2 style="margin:0">Farrah, I have something for you</h2>
+  <button id="open" aria-label="Open your surprise">💌</button>
+  <p><b>Click me to open</b></p>
+</div>
+<canvas id="fx"></canvas>
+
+<header class="hero">
+  <div style="position:relative;z-index:3">
+    <h1>Happy New Year,<br>Farrah ❤</h1>
+    <p>Manigong Bagong Taon, mahal ko</p>
+    <div id="count"></div>
+    <p style="margin:-6px 0 14px;font-size:.9rem">Counting down to midnight, Philippine time 🇵🇭</p>
+    <button id="boom">🎆 Light up our sky</button>
+    <button id="music" style="margin-top:8px">🎵 Play music</button>
+  </div>
+  <svg viewBox="0 0 400 230" role="img" aria-label="A couple sitting close on a hill, watching fireworks">
+    <path d="M0 230V190Q200 115 400 190V230Z" fill="#160d30"/>
+    <!-- him -->
+    <path d="M128 176q2-58 40-60q38 2 40 60z" fill="#4c7bd9"/>
+    <circle cx="171" cy="94" r="27" fill="#e8b48f"/>
+    <path d="M143 98q-3-35 29-35q31 0 27 37q-6 18-28 18q-23 0-28-20z" fill="#24160f"/>
+    <!-- her -->
+    <path d="M194 176q2-55 37-57q36 2 39 57z" fill="#ff6f9f"/>
+    <g transform="rotate(-13 226 102)">
+      <circle cx="226" cy="100" r="25" fill="#e8b48f"/>
+      <path d="M199 104q-2-33 27-33q31 0 27 34q0 27 9 41q-36 13-70 0q9-17 7-42z" fill="#4a2418"/>
+      <circle cx="245" cy="82" r="6" fill="#ffd479"/> 
+    </g>
+    <path d="M161 128q40 34 84 16" stroke="#3b63b5" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M199 62c-13-9-17-16-11-21q7-4 11 3q4-7 11-3c6 5 2 12-11 21z" fill="#ff7eb3"/>
+  </svg>
+</header>
+
+<section>
+  <h2>A letter for you</h2>
+  <div class="card letter">
+    <p>My dearest Farrah, as this year ends, the thing I'm most thankful for is you.</p>
+    <p>Stay with me, and let's be together in 2027. I'll make you feel loved every day, and I'll always try to be the right person for you.</p>
+    <p>I'll listen to you, stand beside you, laugh with you and choose you again and again.</p>
+    <p class="big">I love you so much, always and forever 💞<br>Mahal na mahal kita, Farrah</p>
+  </div>
+</section>
+
+<section>
+  <h2>Beautiful Farrah 📸</h2>
+  <div class="gallery" id="gallery"></div>
+  <p style="opacity:.75;margin-top:14px;font-size:.9rem">Tap a frame to add a photo. Photos added here stay on this device only.</p>
+</section>
+
+<section>
+  <h2>To your wonderful family 🏡</h2>
+  <div id="family"></div>
+  <div class="card">
+    <p>To Farrah's family: wishing you all a very Happy New Year 2027! May your home be filled with good health, peace, success and lots of laughter.</p>
+    <p style="margin-top:10px">Thank you for raising someone so special. 🙏✨</p>
+  </div>
+</section>
+
+<section>
+  <h2>Play with me 🎮</h2>
+  <div class="games">
+    <div class="card">
+      <h3>Catch my hearts</h3>
+      <p id="score">Catch 15 hearts in 25 seconds.</p>
+      <div id="arena"></div>
+      <button id="start">Start</button>
+    </div>
+    <div class="card">
+      <h3>Match our memories</h3>
+      <p id="mmsg">Find all 6 pairs.</p>
+      <div id="memory"></div>
+      <button id="shuffle">Shuffle again</button>
+    </div>
+    <div class="card">
+      <h3>2027 promise jar 🫙</h3>
+      <p id="promise" style="margin:14px 0;min-height:3.4em">Pick a promise from me.</p>
+      <button id="pick">Open one</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Why I love you, Farrah 💗</h2>
+  <div class="grid" id="reasons"></div>
+</section>
+
+<section>
+  <h2>Open when… 💌</h2>
+  <div class="row" id="when"></div>
+  <p class="card" id="note">Choose a letter.</p>
+</section>
+
+<section>
+  <h2>Our 2027 bucket list ✨</h2>
+  <div class="card list" id="bucket"></div>
+</section>
+
+<section>
+  <h2>Send a wish to the sky 🏮</h2>
+  <input id="wish" maxlength="60" placeholder="Type your wish, Farrah" aria-label="Your wish"><br>
+  <button id="release">Release lantern</button>
+  <div id="sky" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2>Scratch me 🤫</h2>
+  <div id="scratchbox"><p>Secret: you're my favourite person in the whole world. Mahal kita, Farrah ❤</p><canvas id="scratch" width="320" height="160" aria-label="Scratch to reveal a secret"></canvas></div>
+  <button id="reveal" style="margin-top:14px">Reveal</button>
+</section>
+
+<section>
+  <h2>Our 12 months of 2027 🗓️</h2>
+  <div class="grid" id="months"></div>
+</section>
+
+<section>
+  <h2>A bouquet and a hug 💐</h2>
+  <div class="card">
+    <div class="stat" id="bouquet" aria-live="polite"></div>
+    <div class="row"><button id="flower">Pick a flower</button><button id="hug">Send me a hug 🤗</button></div>
+    <p id="hugs" style="margin-top:12px" aria-live="polite"></p>
+  </div>
+</section>
+
+<section>
+  <h2>One last thing…</h2>
+  <button id="love">Tap if you're my 2027 💖</button>
+  <p class="big" id="answer" style="margin-top:18px" aria-live="polite"></p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
